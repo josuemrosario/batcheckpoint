@@ -1,0 +1,35 @@
+{
+    "checkpointatual": "teste_recuperacao",
+    "checkpoints": [
+        {
+            "bat": "teste.bat",
+            "concluido": true,
+            "nome": "teste"
+        },
+        {
+            "bat": "teste_execucao.bat",
+            "concluido": true,
+            "nome": "teste_execucao"
+        },
+        {
+            "bat": "etapa_a.bat",
+            "concluido": true,
+            "nome": "etapa_a"
+        },
+        {
+            "bat": "etapa_b.bat",
+            "concluido": true,
+            "nome": "etapa_b"
+        },
+        {
+            "bat": "teste_falha.bat",
+            "concluido": true,
+            "nome": "teste_falha"
+        },
+        {
+            "bat": "teste_recuperacao.bat",
+            "concluido": true,
+            "nome": "teste_recuperacao"
+        }
+    ]
+}

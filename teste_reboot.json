@@ -1,0 +1,20 @@
+{
+    "checkpointatual": "finalizar",
+    "checkpoints": [
+        {
+            "bat": "01_preparar.bat",
+            "concluido": true,
+            "nome": "preparar"
+        },
+        {
+            "bat": "02_reiniciar.bat",
+            "concluido": true,
+            "nome": "reiniciar"
+        },
+        {
+            "bat": "03_finalizar.bat",
+            "concluido": true,
+            "nome": "finalizar"
+        }
+    ]
+}
