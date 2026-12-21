@@ -22,12 +22,19 @@ void exibirAjuda() {
     cout << endl;
 
     cout << "  batcheckpoint init <arquivo.json>" << endl;
-    cout << "  batcheckpoint adicionar <json> <nome> <bat>" << endl;
+
+    cout << "  batcheckpoint adicionar <json> <nome> <bat> [argumentos]" << endl;
+
     cout << "  batcheckpoint concluir <json> <nome>" << endl;
+
     cout << "  batcheckpoint status <json>" << endl;
+
     cout << "  batcheckpoint listar <json>" << endl;
+
     cout << "  batcheckpoint proximo <json>" << endl;
+
     cout << "  batcheckpoint executar <json>" << endl;
+
     cout << "  batcheckpoint executar-todos <json>" << endl;
 
     cout << endl;
@@ -58,8 +65,11 @@ int main(int argc, char* argv[]) {
         // AJUDA
         // ==================================
 
-        if (comando == "help" || comando == "--help" ||
-            comando == "-h") {
+        if (
+            comando == "help" ||
+            comando == "--help" ||
+            comando == "-h"
+        ) {
 
             exibirAjuda();
 
@@ -101,17 +111,38 @@ int main(int argc, char* argv[]) {
 
         else if (comando == "adicionar") {
 
-            if (argc != 5) {
+            if (argc != 5 && argc != 6) {
 
-                cout << "ERRO: parametros insuficientes." << endl;
+                cout << "ERRO: parametros invalidos." << endl;
+
+                cout << "Uso:" << endl;
+
+                cout << "batcheckpoint adicionar "
+                     << "<json> <nome> <bat> [argumentos]"
+                     << endl;
 
                 return 1;
             }
 
             string nome = argv[3];
+
             string bat = argv[4];
 
-            checkpoint.adicionar(nome, bat);
+            string argumentos = "";
+
+            // Verificar se foram informados argumentos
+
+            if (argc == 6) {
+
+                argumentos = argv[5];
+
+            }
+
+            checkpoint.adicionar(
+                nome,
+                bat,
+                argumentos
+            );
 
         }
 
@@ -123,7 +154,8 @@ int main(int argc, char* argv[]) {
 
             if (argc != 4) {
 
-                cout << "ERRO: informe o nome do checkpoint." << endl;
+                cout << "ERRO: informe o nome do checkpoint."
+                     << endl;
 
                 return 1;
             }

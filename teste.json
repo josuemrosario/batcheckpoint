@@ -1,0 +1,11 @@
+{
+    "checkpointatual": "teste_parametro",
+    "checkpoints": [
+        {
+            "argumentos": "teste123",
+            "bat": "teste_parametro.cmd",
+            "concluido": true,
+            "nome": "teste_parametro"
+        }
+    ]
+}

@@ -24,10 +24,12 @@ public:
     void inicializar();
 
     // Cadastrar checkpoint
-    void adicionar(
-        const std::string& nome,
-        const std::string& bat
-    );
+	void adicionar(
+	    const std::string& nome,
+	    const std::string& bat,
+	    const std::string& argumentos = ""
+	);    
+    
 
     // Marcar checkpoint como concluído
     void concluir(const std::string& nome);

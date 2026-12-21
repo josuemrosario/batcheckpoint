@@ -137,7 +137,8 @@ void Checkpoint::inicializar() {
 
 void Checkpoint::adicionar(
     const string& nome,
-    const string& bat
+    const string& bat,
+    const string& argumentos
 ) {
 
     ifstream entrada(arquivo.c_str());
@@ -175,6 +176,8 @@ void Checkpoint::adicionar(
         {"nome", nome},
 
         {"bat", bat},
+
+        {"argumentos", argumentos},
 
         {"concluido", false}
 
@@ -417,6 +420,20 @@ void Checkpoint::listar() {
         cout << "BAT: "
              << cp["bat"].get<string>() << endl;
 
+        // Exibir argumentos, quando existirem
+
+        string argumentos = cp.value(
+            "argumentos",
+            string("")
+        );
+
+        if (!argumentos.empty()) {
+
+            cout << "ARGUMENTOS: "
+                 << argumentos << endl;
+
+        }
+
         cout << "------------------------------------" << endl;
 
     }
@@ -453,6 +470,7 @@ void Checkpoint::executar(bool todos) {
 
         string nome;
         string bat;
+        string argumentos;
 
         // Procurar primeiro checkpoint pendente
 
@@ -463,6 +481,13 @@ void Checkpoint::executar(bool todos) {
                 nome = cp["nome"].get<string>();
 
                 bat = cp["bat"].get<string>();
+
+                // Campo opcional: compatibilidade com JSON antigo
+
+                argumentos = cp.value(
+                    "argumentos",
+                    string("")
+                );
 
                 encontrou = true;
 
@@ -504,11 +529,12 @@ void Checkpoint::executar(bool todos) {
         cout << "EXECUTANDO CHECKPOINT: " << nome << endl;
         cout << "====================================" << endl;
 
-        // Executar BAT
+        // Executar BAT com argumentos
 
         int resultado = Executor::executarBAT(
             caminhoBAT,
-            diretorio
+            diretorio,
+            argumentos
         );
 
         // Verificar resultado

@@ -10,12 +10,17 @@ using namespace std;
 
 int Executor::executarBAT(
     const string& bat,
-    const string& diretorio
+    const string& diretorio,
+    const string& argumentos
 ) {
 
     // Montar comando de execução
     string comando =
-        "cmd.exe /d /s /c \"\"" + bat + "\"\"";
+        "cmd.exe /d /s /c \"\"" +
+        bat +
+        "\" " +
+        argumentos +
+        "\"";
 
     // Converter comando para buffer modificável
     vector<char> buffer(
@@ -32,6 +37,10 @@ int Executor::executarBAT(
     startup.cb = sizeof(startup);
 
     cout << "\nExecutando BAT: " << bat << endl;
+
+    if (!argumentos.empty()) {
+        cout << "Argumentos: " << argumentos << endl;
+    }
 
     // Criar processo
     BOOL criado = CreateProcessA(
